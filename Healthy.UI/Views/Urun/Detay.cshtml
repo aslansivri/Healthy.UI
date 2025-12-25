@@ -1,0 +1,130 @@
+﻿@using Healthy.UI.ApiModels.DTOs
+@model UrunDTO
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Model.Ad - Detay</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .info p {
+            font-size: 18px;
+            margin: 5px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            font-size: 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+
+            .btn-secondary:hover {
+                background-color: #545b62;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>@Model.Ad</h2>
+
+        <div class="info">
+            <p><strong>Kategori:</strong> @Model.KategoriAdi</p>
+            <p><strong>Üretici:</strong> @Model.UreticiAdi</p>
+        </div>
+
+        <h4>İçerikler ve Risk Seviyeleri</h4>
+        @if (Model.Icerikler != null && Model.Icerikler.Count > 0)
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>İçerik Adı</th>
+                        <th>Açıklama</th>
+                        <th>Risk Seviyesi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var icerik in Model.Icerikler)
+                    {
+                        <tr>
+                            <td>@icerik.IcerikAdi</td>
+                            <td>@icerik.IcerikBilgi</td>
+                            <td>@icerik.RiskSeviyesi</td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>Bu ürüne ait içerik bilgisi bulunmamaktadır.</p>
+        }
+
+        <div class="btn-container">
+            <a asp-controller="Urun" asp-action="GetUrunler" class="btn btn-secondary mt-3">geri</a>
+        </div>
+
+        <div>
+            <form method="post" action="@Url.Action("EkleFavori", "Favori")">
+                <input type="hidden" name="urunId" value="@Model.Id" />
+                <button type="submit" class="btn btn-primary">Favoriye Ekle</button>
+            </form>
+            <form method="post" action="@Url.Action("EkleKaraliste", "KaraListe")">
+                <input type="hidden" name="urunId" value="@Model.Id" />
+                <button type="submit" class="btn btn-dark">Kara Listeye Ekle</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

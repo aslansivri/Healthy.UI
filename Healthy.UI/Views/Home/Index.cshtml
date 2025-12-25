@@ -1,0 +1,29 @@
+﻿
+
+<h2>Hoşgeldiniz, @Context.Session.GetString("UserEmail")!</h2>
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container text-center mt-5">
+    <h1 class="mb-4" style="font-weight: bold;">Hoş Geldiniz!</h1>
+
+    <div class="d-grid gap-3 col-md-6 mx-auto">
+        <a asp-controller="Urun" asp-action="GetUrunler" class="btn btn-success btn-lg p-4 fw-bold">
+            Ürünler
+        </a>
+
+        <a asp-controller="Urun" asp-action="EkleUrun" class="btn btn-primary btn-lg p-4 fw-bold">
+            Ürün Ekle
+        </a>
+
+        <a asp-controller="Favori" asp-action="Index" class="btn btn-warning btn-lg p-4 fw-bold">
+            Favori Liste
+        </a>
+
+        <a asp-controller="KaraListe" asp-action="Index" class="btn btn-danger btn-lg p-4 fw-bold">
+            Kara Liste
+        </a>
+    </div>
+</div>

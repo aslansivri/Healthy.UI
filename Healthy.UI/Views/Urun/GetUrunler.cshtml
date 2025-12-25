@@ -1,0 +1,71 @@
+﻿@using Healthy.UI.ApiModels.DTOs
+@model List<UrunDTO>
+
+@{
+    ViewData["Title"] = "Ürünler";
+}
+
+<h2>Ürünler</h2>
+
+
+<div class="container">
+   
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Ürün Adı</th>
+                <th>Kategori</th>
+                <th>Üretici</th>
+                <th></th>
+                
+                
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var urun in Model)
+            {
+                <tr>
+                    <td>@urun.Ad</td>
+                    <td>@urun.KategoriAdi</td>
+                    <td>@urun.UreticiAdi</td>
+                    <td><a class="btn btn-primary" asp-controller="Urun" asp-action="Detay" asp-route-id="@urun.Id">Detay</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+
+    <style>
+        
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        table th, table td {
+            text-align: center;
+            padding: 10px;
+            border: 1px solid #dee2e6;
+        }
+
+        
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #495057;
+        }
+
+        
+        tbody tr:hover {
+            background-color: #f8f9fa;
+            cursor: pointer;
+        }
+
+      
+        .table-responsive {
+            overflow-x: auto;
+        }
+    </style>

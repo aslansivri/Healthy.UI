@@ -1,0 +1,43 @@
+﻿@model List<Healthy.UI.ApiModels.DTOs.UrunDTO>
+
+@{
+    ViewData["Title"] = "Kara Liste";
+}
+
+<h2>Kara Liste</h2>
+
+@if (Model.Count == 0)
+{
+    <p class="text-danger">Kara listenizde ürün bulunmamaktadır.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Ürün Adı</th>
+                <th>Kategori</th>
+                <th>Üretici</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var urun in Model)
+            {
+                <tr>
+                    <td>@urun.Ad</td>
+                    <td>@urun.KategoriAdi</td>
+                    <td>@urun.UreticiAdi</td>
+                    <td>
+                        <form asp-action="SilKaraListe" asp-controller="KaraListe" method="post">
+                            <input type="hidden" name="urunId" value="@urun.Id" />
+                            <button type="submit" class="btn btn-danger">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="GetUrunler" asp-controller="Urun" class="btn btn-secondary mt-3">Ürünlere Git</a>

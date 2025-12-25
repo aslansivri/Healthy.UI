@@ -1,0 +1,92 @@
+﻿@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<h2>Kayıt Ol</h2>
+
+<form method="post" action="Register">
+    <label>Ad:</label>
+    <input type="text" name="ad" required />
+
+    <label>Soyad:</label>
+    <input type="text" name="soyad" required />
+
+    <label>Email:</label>
+    <input type="email" name="email" required />
+
+    <label>Şifre:</label>
+    <input type="password" name="password" required />
+
+    <button type="submit" class="register-btn">Kayıt Ol</button>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red;">@ViewBag.Error</p>
+}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        text-align: center;
+        padding-top: 50px;
+    }
+
+    h2 {
+        color: #333;
+    }
+
+    form {
+        max-width: 400px;
+        margin: auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background-color: #fff;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0px 0px 5px rgba(0, 123, 255, 0.5);
+        }
+
+    .register-btn {
+        width: 100%;
+        padding: 12px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 18px;
+        margin-top: 15px;
+    }
+
+        .register-btn:hover {
+            background-color: #218838;
+        }
+
+    p {
+        margin-top: 10px;
+        font-weight: bold;
+    }
+</style>

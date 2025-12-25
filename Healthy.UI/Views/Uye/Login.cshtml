@@ -1,0 +1,78 @@
+﻿@{
+    ViewData["Title"] = "Giriş Yap";
+}
+<style>
+    form {
+        max-width: 400px;
+        margin: auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .button-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+    }
+
+    .login-btn {
+        width: 58%;
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        text-align: center;
+    }
+
+    .register-btn {
+        width: 38%;
+        padding: 10px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+        display: inline-block;
+    }
+
+    .login-btn:hover {
+    }
+</style>
+<h2>Giriş Yap</h2>
+
+<form method="post" action="Login">
+    <label>E-posta:</label>
+    <input type="email" name="email" required />
+
+    <label>Şifre:</label>
+    <input type="password" name="password" required />
+
+    <div class="button-container">
+        <button type="submit" class="login-btn">Giriş Yap</button>
+        <a href="/Uye/Register" class="register-btn">Kayıt Ol</a>
+    </div>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red;">@ViewBag.Error</p>
+}
